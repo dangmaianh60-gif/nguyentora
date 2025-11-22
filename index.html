@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Radium (Ra)</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #fef9e7;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(135deg, #f7dc6f, #f1c40f);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 700;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+
+    .card {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #b7950b;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        background: #f4d03f;
+        color: white;
+        cursor: pointer;
+        margin-right: 10px;
+        font-size: 14px;
+        transition: 0.25s;
+    }
+
+    button:hover {
+        background: #b7950b;
+    }
+
+    ul { margin-top: 8px; }
+
+    pre {
+        background: #fcf3cf;
+        padding: 10px 15px;
+        border-radius: 6px;
+    }
+
+    .property-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .property-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .property-table td:first-child {
+        font-weight: 600;
+        width: 40%;
+    }
+
+    /* =============== ELECTRON QUAY =============== */
+
+    .atom-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .atom {
+        position: relative;
+        width: 460px;
+        height: 460px;
+    }
+
+    .nucleus {
+        position: absolute;
+        width: 110px;
+        height: 110px;
+        background: #b7950b;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 22px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 15px rgba(0,0,0,0.4) inset;
+    }
+
+    .orbit {
+        position: absolute;
+        border: 2px solid #f9e79f;
+        border-radius: 50%;
+        animation: rotate linear infinite;
+    }
+
+    .electron {
+        width: 14px;
+        height: 14px;
+        background: #f4d03f;
+        border-radius: 50%;
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .orbit.k { width: 120px; height: 120px; top: 170px; left: 170px; animation-duration: 3s; }
+    .orbit.l { width: 180px; height: 180px; top: 140px; left: 140px; animation-duration: 5s; }
+    .orbit.m { width: 260px; height: 260px; top: 100px; left: 100px; animation-duration: 7s; }
+    .orbit.n { width: 340px; height: 340px; top: 60px; left: 60px; animation-duration: 9s; }
+    .orbit.o { width: 410px; height: 410px; top: 25px; left: 25px; animation-duration: 11s; }
+    .orbit.p { width: 460px; height: 460px; top: 0; left: 0; animation-duration: 13s; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Nguyên tố Radium (Ra)</h1>
+</header>
+
+<div class="container">
+
+<!-- PHÁT ÂM -->
+<div class="card">
+    <h2><i class="fa-solid fa-volume-high"></i> Phát âm tên nguyên tố</h2>
+    <button onclick="speak('radium','en-GB')"><i class="fa-solid fa-headphones"></i> Anh (UK)</button>
+    <button onclick="speak('radium','en-US')"><i class="fa-solid fa-microphone"></i> Mỹ (US)</button>
+    <button onclick="speak('ra-đi-um','vi-VN')"><i class="fa-solid fa-language"></i> Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text, lang){
+    const s = new SpeechSynthesisUtterance(text);
+    s.lang = lang;
+    speechSynthesis.speak(s);
+}
+</script>
+
+<!-- MÔ HÌNH ELECTRON -->
+<div class="card">
+    <h2><i class="fa-solid fa-atom"></i> Mô hình nguyên tử Ra (Electron quay động)</h2>
+
+    <div class="atom-container">
+        <div class="atom">
+            <div class="nucleus">Ra<br>Z=88</div>
+
+            <!-- K:2e -->
+            <div class="orbit k">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(60px);"></div>
+            </div>
+
+            <!-- L:8e -->
+            <div class="orbit l">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(45deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(90deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(135deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(225deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(270deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(315deg) translateX(90px);"></div>
+            </div>
+
+            <!-- M:18e -->
+            <div class="orbit m">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(20deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(40deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(60deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(80deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(100deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(120deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(140deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(160deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(200deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(220deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(240deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(260deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(280deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(300deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(320deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(340deg) translateX(130px);"></div>
+            </div>
+
+            <!-- N:32e -->
+            <div class="orbit n">
+                <!-- Mô phỏng đơn giản 32e -->
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(11deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(22deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(33deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(44deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(55deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(66deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(77deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(88deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(99deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(110deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(121deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(132deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(143deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(154deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(165deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(176deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(187deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(198deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(209deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(220deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(231deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(242deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(253deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(264deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(275deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(286deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(297deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(308deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(319deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(330deg) translateX(165px);"></div>
+                <div class="electron" style="transform: rotate(341deg) translateX(165px);"></div>
+            </div>
+
+            <!-- O:8e -->
+            <div class="orbit o">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(45deg) translateX(200px);"></div>
+                <div class="electron" style="transform: rotate(90deg) translateX(200px);"></div>
+                <div class="electron" style="transform: rotate(135deg) translateX(200px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(200px);"></div>
+                <div class="electron" style="transform: rotate(225deg) translateX(200px);"></div>
+                <div class="electron" style="transform: rotate(270deg) translateX(200px);"></div>
+                <div class="electron" style="transform: rotate(315deg) translateX(200px);"></div>
+            </div>
+
+            <!-- P:2e -->
+            <div class="orbit p">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(230px);"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- THÔNG TIN CƠ BẢN -->
+<div class="card">
+    <h2><i class="fa-solid fa-book"></i> Thông tin cơ bản</h2>
+    <table class="property-table">
+        <tr><td>Ký hiệu hoá học</td><td>Ra</td></tr>
+        <tr><td>Tên tiếng Việt</td><td>Radii / Rađi</td></tr>
+        <tr><td>Tên tiếng Anh</td><td>Radium</td></tr>
+        <tr><td>Phiên âm</td><td>/ˈreɪdiəm/</td></tr>
+        <tr><td>Số hiệu nguyên tử</td><td>88</td></tr>
+        <tr><td>Nguyên tử khối</td><td>226</td></tr>
+        <tr><td>Độ âm điện</td><td>0.9</td></tr>
+        <tr><td>Nhóm</td><td>IIA – Kim loại kiềm thổ</td></tr>
+        <tr><td>Chu kì</td><td>7</td></tr>
+        <tr><td>Cấu hình electron</td><td>[Rn] 7s²</td></tr>
+        <tr><td>Số oxi hoá</td><td>+2</td></tr>
+    </table>
+</div>
+
+<!-- TÍNH CHẤT VẬT LÍ -->
+<div class="card">
+    <h2><i class="fa-solid fa-flask"></i> Tính chất vật lí</h2>
+    <ul>
+        <li>Kim loại trắng bạc, mềm.</li>
+        <li>Khối lượng riêng: 5.5 g/cm³.</li>
+        <li>Nhiệt độ nóng chảy: 700°C.</li>
+        <li>Nhiệt độ sôi: 1737°C.</li>
+        <li>Phóng xạ mạnh, phát ánh sáng xanh khi tiếp xúc với không khí.</li>
+    </ul>
+</div>
+
+<!-- TÍNH CHẤT HOÁ HỌC -->
+<div class="card">
+    <h2><i class="fa-solid fa-fire-flame-simple"></i> Tính chất hoá học</h2>
+    <ul>
+        <li>Kim loại kiềm thổ mạnh, dễ tạo Ra²⁺.</li>
+        <li>Phản ứng với nước tạo Ra(OH)₂ và H₂.</li>
+        <li>Phản ứng với halogen tạo muối RaX₂.</li>
+        <li>Phản ứng với axit mạnh giải phóng H₂.</li>
+    </ul>
+</div>
+
+<!-- ỨNG DỤNG -->
+<div class="card">
+    <h2><i class="fa-solid fa-hammer"></i> Ứng dụng của Radium</h2>
+    <ul>
+        <li>Nghiên cứu hạt nhân và phóng xạ.</li>
+        <li>Dùng trong y học phóng xạ (radiotherapy cổ điển).</li>
+        <li>Trước đây dùng trong sơn dạ quang, hiện đã ngưng do nguy hiểm.</li>
+    </ul>
+</div>
+
+<!-- PHƯƠNG TRÌNH PHẢN ỨNG -->
+<div class="card">
+    <h2><i class="fa-solid fa-square-root-variable"></i> Một số phương trình phản ứng của Ra</h2>
+
+    <h3>1. Với nước</h3>
